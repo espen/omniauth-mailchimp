@@ -5,33 +5,33 @@ describe OmniAuth::Strategies::Mailchimp do
   before :each do
     @request = double('Request')
   end
-  
+
   subject do
     OmniAuth::Strategies::Mailchimp.new(nil, @options || {}).tap do |strategy|
-      strategy.stub(:request) { @request }
-      strategy.stub(:script_name) { "" }
+      allow(strategy).to receive(:request) { @request }
+      allow(strategy).to receive(:script_name) { "" }
     end
   end
 
   it_should_behave_like 'an oauth2 strategy'
 
-	describe '#client' do
+  describe '#client' do
     it 'has correct Mailchimp api site' do
-      subject.options.client_options.site.should eq('https://login.mailchimp.com')
+      expect(subject.options.client_options.site).to eq('https://login.mailchimp.com')
     end
 
     it 'has correct access token path' do
-      subject.options.client_options.token_url.should eq('/oauth2/token')
+      expect(subject.options.client_options.token_url).to eq('/oauth2/token')
     end
 
     it 'has correct authorize url' do
-      subject.options.client_options.authorize_url.should eq('/oauth2/authorize')
+      expect(subject.options.client_options.authorize_url).to eq('/oauth2/authorize')
     end
   end
 
-	describe '#callback_path' do
+  describe '#callback_path' do
     it 'should have the correct callback path' do
-      subject.callback_path.should eq('/auth/mailchimp/callback')
+      expect(subject.callback_path).to eq('/auth/mailchimp/callback')
     end
   end
 end
